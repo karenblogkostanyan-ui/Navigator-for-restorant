@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GPS Навигатор по Ресторанам (OSM)</title>
+  
+  <!-- 1. Сначала подключаем стили Leaflet -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  
+  <!-- 2. Подключаем твои собственные стили -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Блок поиска и отмены -->
+  <div style="padding: 10px; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; gap: 8px;">
+    <input type="text" id="search-input" placeholder="🔍 Напишите название (на любом языке)..." style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px;">
+    <button onclick="performSearch()" style="padding: 10px 16px; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Найти</button>
+    <button onclick="cancelRouteAndSearch()" style="padding: 10px 16px; background: #ef4444; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Отмена</button>
+  </div>
+
+  <!-- 1. Карта (1/3 экрана) -->
+  <div class="map-container">
+    <div id="map"></div>
+  </div>
+
+  <!-- 2. Список ресторанов под картой -->
+  <div class="list-container">
+    <h2>🍽️ Рестораны поблизости</h2>
+    
+    <!-- Показывает ТВОИ живые координаты -->
+    <div id="my-coords">📍 Мои координаты: определяю GPS...</div>
+    
+    <!-- Инфо-панель построенного маршрута -->
+    <div id="route-info">🚶 Маршрут: строим...</div>
+    
+    <div id="status" class="status-msg">Определяем ваше местоположение...</div>
+    <div id="restaurants-list"></div>
+  </div>
+
+  <!-- 3. Скрипт Leaflet подключаем СТРОГО перед твоим файлом app.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+  <!-- 4. И только в самом конце один раз подключаем твой app.js -->
+  <script src="app.js"></script>
+
+</body>
+</html>
+
